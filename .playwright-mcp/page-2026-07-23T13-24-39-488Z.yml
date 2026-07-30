@@ -1,0 +1,53 @@
+- generic [ref=e24]:
+  - navigation [ref=e25]:
+    - generic [ref=e27]:
+      - generic [ref=e28]:
+        - link [ref=e30] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/dashboard
+        - generic [ref=e33]:
+          - link "Остатки" [ref=e34] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/admin/stock
+          - link "Продажи" [ref=e35] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/admin/sales
+          - link "Магазины" [ref=e36] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/admin/stores
+          - link "Виды товара" [ref=e37] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/admin/product-types
+          - link "Товары" [ref=e38] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/admin/products
+          - link "Продавцы" [ref=e39] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/admin/users
+      - button "Admin" [ref=e45] [cursor=pointer]
+  - banner [ref=e48]:
+    - heading "Остатки" [level=2] [ref=e50]
+  - main [ref=e51]:
+    - generic [ref=e53]:
+      - generic [ref=e54]:
+        - heading "Приход товара" [level=3] [ref=e55]
+        - generic [ref=e56]:
+          - generic [ref=e57]:
+            - generic [ref=e58]: Магазин
+            - combobox "Магазин" [ref=e59]:
+              - option "Выберите" [disabled]
+              - option "Магазин на Ленина"
+          - generic [ref=e60]:
+            - generic [ref=e61]: Товар
+            - combobox "Товар" [ref=e62]:
+              - option "Выберите" [disabled]
+              - option "EL-002 — Зарядное устройство"
+              - option "EL-001 — Наушники"
+              - option "CL-001 — Футболка"
+              - option "FD-001 — Шоколад"
+          - generic [ref=e63]:
+            - generic [ref=e64]: Количество
+            - spinbutton "Количество" [ref=e65]: "1"
+          - button "Оприходовать" [ref=e66] [cursor=pointer]
+      - table [ref=e68]:
+        - rowgroup [ref=e69]:
+          - row [ref=e70]:
+            - columnheader "Магазин" [ref=e71]
+            - columnheader "Товар" [ref=e72]
+            - columnheader "Остаток" [ref=e73]
+        - rowgroup [ref=e74]:
+          - row [ref=e75]:
+            - cell "Остатков пока нет." [ref=e76]
