@@ -1,18 +1,19 @@
-# Stage 1: build frontend assets
-FROM node:20-alpine AS node-build
-WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci
-COPY . .
-RUN npm run build
-
-# Stage 2: install PHP dependencies
+# Stage 1: install PHP dependencies
 FROM composer:2 AS composer-build
 WORKDIR /app
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-scripts --no-interaction --prefer-dist --optimize-autoloader
 COPY . .
 RUN composer dump-autoload --optimize --classmap-authoritative
+
+# Stage 2: build frontend assets (needs vendor/tightenco/ziggy for resources/js/app.js)
+FROM node:20-alpine AS node-build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+COPY --from=composer-build /app/vendor ./vendor
+RUN npm run build
 
 # Stage 3: runtime image
 FROM php:8.3-fpm-alpine
