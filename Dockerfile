@@ -15,8 +15,14 @@ COPY . .
 COPY --from=composer-build /app/vendor ./vendor
 RUN npm run build
 
-# Stage 3: runtime image
-FROM php:8.3-fpm-alpine
+# Stage 3: nginx with static files baked in (fresh assets on every rebuild)
+FROM nginx:alpine AS web
+COPY docker/nginx/default.conf /etc/nginx/conf.d/default.conf
+COPY --from=composer-build /app/public /var/www/html/public
+COPY --from=node-build /app/public/build /var/www/html/public/build
+
+# Stage 4: runtime image
+FROM php:8.3-fpm-alpine AS app
 
 RUN apk add --no-cache \
         postgresql-dev \
@@ -31,7 +37,7 @@ WORKDIR /var/www/html
 COPY --from=composer-build /app /var/www/html
 COPY --from=node-build /app/public/build /var/www/html/public/build
 
-RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache \
+RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache /var/www/html/public \
     && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
 
 USER www-data
